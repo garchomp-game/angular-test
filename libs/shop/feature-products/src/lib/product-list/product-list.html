@@ -1,0 +1,67 @@
+<div class="product-list-container">
+  <header class="page-header">
+    <h1>Our Products</h1>
+    <p>Explore our wide selection of high-quality products</p>
+  </header>
+
+  <form class="filters-section" [formGroup]="filterForm">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search products..."
+        formControlName="searchTerm"
+        class="search-input"
+      />
+    </div>
+
+    <div class="filter-controls">
+      <select formControlName="category" class="filter-select">
+        <option value="">All Categories</option>
+        @for (category of categories(); track category) {
+        <option [value]="category">{{ category }}</option>
+        }
+      </select>
+
+      <label class="checkbox-label">
+        <input type="checkbox" formControlName="inStockOnly" />
+        In Stock Only
+      </label>
+    </div>
+  </form>
+
+  @if (loading()) {
+  <shop-loading-spinner />
+  } @else if (error()) {
+  <shop-error-message [message]="error()!" (retry)="reload()" />
+  } @else {
+  <div class="results-info">
+    Showing {{ items().length }} of {{ totalProducts() }} products
+  </div>
+
+  <shop-product-grid
+    [products]="items()"
+    (productSelect)="selectProduct($event)"
+  />
+
+  @if (hasMorePages()) {
+  <div class="pagination">
+    <button
+      class="btn-secondary"
+      [disabled]="currentPage() === 1"
+      (click)="goToPreviousPage()"
+    >
+      Previous
+    </button>
+    <span class="page-info">
+      Page {{ currentPage() }} of {{ totalPages() }}
+    </span>
+    <button
+      class="btn-secondary"
+      [disabled]="currentPage() === totalPages()"
+      (click)="goToNextPage()"
+    >
+      Next
+    </button>
+  </div>
+  } }
+</div>

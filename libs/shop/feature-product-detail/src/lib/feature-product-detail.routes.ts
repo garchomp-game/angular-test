@@ -1,9 +1,9 @@
-import { Routes } from '@angular/router';
-import { ProductDetailComponent } from './product-detail/product-detail.component';
+import { Route } from '@angular/router';
+import { ProductDetail } from './product-detail/product-detail';
 
-export const featureProductDetailRoutes: Routes = [
+export const featureProductDetailRoutes: Route[] = [
   {
     path: ':id',
-    component: ProductDetailComponent,
+    component: ProductDetail,
   },
 ];

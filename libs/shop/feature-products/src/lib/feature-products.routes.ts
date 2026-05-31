@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { ProductListComponent } from './product-list/product-list.component';
+import { ProductList } from './product-list/product-list';
 
 export const featureProductsRoutes: Routes = [
   {
     path: '',
-    component: ProductListComponent,
+    component: ProductList,
   },
 ];
